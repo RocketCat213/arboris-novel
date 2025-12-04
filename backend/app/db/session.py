@@ -15,7 +15,7 @@ if settings.is_sqlite_backend:
         poolclass=NullPool,
     )
 else:
-    # MySQL 场景保持健康检查与连接复用，适用于生产环境的长连接需求
+    # 非 SQLite 场景（PostgreSQL/MySQL）保持健康检查与连接复用
     engine_kwargs.update(pool_pre_ping=True, pool_recycle=3600)
 
 engine = create_async_engine(settings.sqlalchemy_database_uri, **engine_kwargs)

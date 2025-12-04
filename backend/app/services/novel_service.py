@@ -303,12 +303,34 @@ class NovelService:
         await self.session.commit()
         await self._touch_project(project_id)
 
-    async def patch_blueprint(self, project_id: str, patch: Dict) -> None:
+    async def patch_blueprint(
+        self,
+        project_id: str,
+        patch: Dict,
+        project: NovelProject | None = None,
+    ) -> None:
         blueprint = await self.session.get(NovelBlueprint, project_id)
         if not blueprint:
             blueprint = NovelBlueprint(project_id=project_id)
             self.session.add(blueprint)
 
+        if project is None:
+            project = await self.session.get(NovelProject, project_id)
+        if project is None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="项目不存在")
+
+        if "title" in patch:
+            blueprint.title = patch["title"]
+            if patch["title"]:
+                project.title = patch["title"]
+        if "target_audience" in patch:
+            blueprint.target_audience = patch["target_audience"]
+        if "genre" in patch:
+            blueprint.genre = patch["genre"]
+        if "style" in patch:
+            blueprint.style = patch["style"]
+        if "tone" in patch:
+            blueprint.tone = patch["tone"]
         if "one_sentence_summary" in patch:
             blueprint.one_sentence_summary = patch["one_sentence_summary"]
         if "full_synopsis" in patch:

@@ -157,6 +157,11 @@ class GenerateOutlineRequest(BaseModel):
 
 
 class BlueprintPatch(BaseModel):
+    title: Optional[str] = None
+    target_audience: Optional[str] = None
+    genre: Optional[str] = None
+    style: Optional[str] = None
+    tone: Optional[str] = None
     one_sentence_summary: Optional[str] = None
     full_synopsis: Optional[str] = None
     world_setting: Optional[Dict[str, Any]] = None

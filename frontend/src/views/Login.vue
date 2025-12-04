@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col items-center justify-center min-h-screen p-4">
     <div class="mb-12">
-      <TypewriterEffect text="拯 救 小 说 家" />
+      <TypewriterEffect text="猫 窝" />
     </div>
     <div class="w-full max-w-sm p-8 space-y-8 bg-white/70 backdrop-blur-xl rounded-2xl shadow-xl">
       <div>

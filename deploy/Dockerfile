@@ -33,14 +33,15 @@ RUN sed -i 's/deb.debian.org/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.li
 
 WORKDIR /app
 
-# 安装系统依赖：nginx、supervisor、curl、mysql客户端等
+# 安装系统依赖：nginx、supervisor、curl、PostgreSQL 客户端等
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
-    default-libmysqlclient-dev \
+    libpq-dev \
     pkg-config \
     nginx \
     supervisor \
     curl \
+    postgresql-client \
     && rm -rf /var/lib/apt/lists/*
 
 # 配置 pip 使用中国镜像源

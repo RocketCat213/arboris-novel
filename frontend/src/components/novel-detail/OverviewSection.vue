@@ -22,19 +22,88 @@
 
     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
       <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 p-4">
-        <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">目标受众</h4>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide">小说名称</h4>
+          <button
+            v-if="editable"
+            type="button"
+            class="text-gray-400 hover:text-indigo-600 transition-colors"
+            @click="emitEdit('title', '小说名称', data?.title)"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+              <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+        <p class="text-base font-medium text-slate-800 min-h-[1.5rem]">{{ data?.title || '未命名项目' }}</p>
+      </div>
+      <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 p-4">
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide">目标受众</h4>
+          <button
+            v-if="editable"
+            type="button"
+            class="text-gray-400 hover:text-indigo-600 transition-colors"
+            @click="emitEdit('target_audience', '目标受众', data?.target_audience)"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+              <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
         <p class="text-base font-medium text-slate-800 min-h-[1.5rem]">{{ data?.target_audience || '暂无' }}</p>
       </div>
       <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 p-4">
-        <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">类型</h4>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide">类型</h4>
+          <button
+            v-if="editable"
+            type="button"
+            class="text-gray-400 hover:text-indigo-600 transition-colors"
+            @click="emitEdit('genre', '类型', data?.genre)"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+              <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
         <p class="text-base font-medium text-slate-800 min-h-[1.5rem]">{{ data?.genre || '暂无' }}</p>
       </div>
       <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 p-4">
-        <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">风格</h4>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide">风格</h4>
+          <button
+            v-if="editable"
+            type="button"
+            class="text-gray-400 hover:text-indigo-600 transition-colors"
+            @click="emitEdit('style', '风格', data?.style)"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+              <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
         <p class="text-base font-medium text-slate-800 min-h-[1.5rem]">{{ data?.style || '暂无' }}</p>
       </div>
       <div class="bg-white/95 rounded-2xl shadow-sm border border-slate-200 p-4">
-        <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">基调</h4>
+        <div class="flex items-start justify-between gap-2 mb-2">
+          <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wide">基调</h4>
+          <button
+            v-if="editable"
+            type="button"
+            class="text-gray-400 hover:text-indigo-600 transition-colors"
+            @click="emitEdit('tone', '基调', data?.tone)"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+              <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
         <p class="text-base font-medium text-slate-800 min-h-[1.5rem]">{{ data?.tone || '暂无' }}</p>
       </div>
     </div>
@@ -64,6 +133,7 @@
 import { defineEmits, defineProps } from 'vue'
 
 interface OverviewData {
+  title?: string | null
   one_sentence_summary?: string | null
   target_audience?: string | null
   genre?: string | null

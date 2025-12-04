@@ -70,7 +70,7 @@
     </div>
     <div class="w-full max-w-4xl mx-auto">
       <div class="text-center p-8 fade-in">
-        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">拯救小说家：创作中心</h1>
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">猫窝：创作中心</h1>
         <p class="text-lg text-gray-600 mb-12">从一个新灵感开始，或继续打磨你的世界。</p>
 
         <div class="grid md:grid-cols-2 gap-8 max-w-2xl mx-auto">

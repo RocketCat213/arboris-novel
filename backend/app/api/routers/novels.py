@@ -321,6 +321,6 @@ async def patch_blueprint(
     project = await novel_service.ensure_project_owner(project_id, current_user.id)
 
     update_data = payload.model_dump(exclude_unset=True)
-    await novel_service.patch_blueprint(project_id, update_data)
+    await novel_service.patch_blueprint(project_id, update_data, project=project)
     logger.info("项目 %s 局部更新蓝图字段：%s", project_id, list(update_data.keys()))
     return await novel_service.get_project_schema(project_id, current_user.id)

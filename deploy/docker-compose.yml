@@ -10,13 +10,13 @@ services:
       DEBUG: ${DEBUG:-false}
       LOGGING_LEVEL: ${LOGGING_LEVEL:-INFO}
 
-      DB_PROVIDER: ${DB_PROVIDER:-sqlite}
+      DB_PROVIDER: ${DB_PROVIDER:-postgresql}
 
-      MYSQL_HOST: ${MYSQL_HOST:-db}
-      MYSQL_PORT: ${MYSQL_PORT:-3306}
-      MYSQL_USER: ${MYSQL_USER:-arboris}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请设置数据库密码}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-arboris}
+      POSTGRES_HOST: ${POSTGRES_HOST:-postgres}
+      POSTGRES_PORT: ${POSTGRES_PORT:-5432}
+      POSTGRES_USER: ${POSTGRES_USER:-arboris}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?请设置数据库密码}
+      POSTGRES_DATABASE: ${POSTGRES_DATABASE:-arboris}
 
       ADMIN_DEFAULT_USERNAME: ${ADMIN_DEFAULT_USERNAME:-admin}
       ADMIN_DEFAULT_PASSWORD: ${ADMIN_DEFAULT_PASSWORD:-ChangeMe123!}
@@ -69,38 +69,32 @@ services:
       retries: 3
       start_period: 90s
 
-  # MySQL 数据库服务（通过 profile mysql 启用）
-  db:
-    image: mysql:8.0
-    container_name: arboris-db
+  # PostgreSQL 数据库服务（通过 profile postgres 启用）
+  postgres:
+    image: postgres:16
+    container_name: arboris-postgres
     profiles:
-      - mysql
+      - postgres
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-ChangeMe_RootPassword123}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-arboris}
-      MYSQL_USER: ${MYSQL_USER:-arboris}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-ChangeMe_Password123}
-      TZ: Asia/Shanghai
+      POSTGRES_DB: ${POSTGRES_DATABASE:-arboris}
+      POSTGRES_USER: ${POSTGRES_USER:-arboris}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ChangeMe_Password123}
     volumes:
-      - mysql-data:/var/lib/mysql
+      - postgres-data:/var/lib/postgresql/data
     restart: unless-stopped
     networks:
       - app-network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-arboris} -d ${POSTGRES_DB:-arboris}"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 30s
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_unicode_ci
-      - --max_connections=1000
 
 volumes:
-  mysql-data:
-    driver: local
   sqlite-data:
+    driver: local
+  postgres-data:
     driver: local
 
 networks:

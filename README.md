@@ -85,20 +85,20 @@ docker compose up -d
 # 搞定！浏览器打开 http://localhost:<端口> 就能用了
 ```
 
-### 方式二：我想用 MySQL
+### 方式二：我想用 PostgreSQL
 
 ```bash
-# 在 .env 里改一下 DB_PROVIDER=mysql
-# 然后用这个命令启动（会自动带上 MySQL 容器）
-DB_PROVIDER=mysql docker compose --profile mysql up -d
+# 在 .env 里改一下 DB_PROVIDER=postgresql
+# 然后用这个命令启动（会自动带上 PostgreSQL 容器）
+DB_PROVIDER=postgresql docker compose --profile postgres up -d
 ```
 
-### 方式三：我有自己的 MySQL 服务器
+### 方式三：我有自己的 PostgreSQL 服务器
 
 ```bash
 # 在 .env 里填好你的数据库地址、用户名、密码
 # 然后正常启动
-DB_PROVIDER=mysql docker compose up -d
+DB_PROVIDER=postgresql docker compose up -d
 ```
 
 ---

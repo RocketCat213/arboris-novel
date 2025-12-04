@@ -46,15 +46,20 @@ class Settings(BaseSettings):
         description="完整的数据库连接串，填入后覆盖下方数据库配置"
     )
     db_provider: str = Field(
-        default="mysql",
+        default="sqlite",
         env="DB_PROVIDER",
-        description="数据库类型，仅支持 mysql 或 sqlite"
+        description="数据库类型，支持 sqlite / postgresql / mysql"
     )
     mysql_host: str = Field(default="localhost", env="MYSQL_HOST", description="MySQL 主机名")
     mysql_port: int = Field(default=3306, env="MYSQL_PORT", description="MySQL 端口")
     mysql_user: str = Field(default="root", env="MYSQL_USER", description="MySQL 用户名")
     mysql_password: str = Field(default="", env="MYSQL_PASSWORD", description="MySQL 密码")
     mysql_database: str = Field(default="arboris", env="MYSQL_DATABASE", description="MySQL 数据库名称")
+    postgres_host: str = Field(default="localhost", env="POSTGRES_HOST", description="PostgreSQL 主机名")
+    postgres_port: int = Field(default=5432, env="POSTGRES_PORT", description="PostgreSQL 端口")
+    postgres_user: str = Field(default="postgres", env="POSTGRES_USER", description="PostgreSQL 用户名")
+    postgres_password: str = Field(default="", env="POSTGRES_PASSWORD", description="PostgreSQL 密码")
+    postgres_database: str = Field(default="arboris", env="POSTGRES_DATABASE", description="PostgreSQL 数据库名称")
 
     # -------------------- 管理员初始化配置 --------------------
     admin_default_username: str = Field(default="admin", env="ADMIN_DEFAULT_USERNAME", description="默认管理员用户名")
@@ -187,9 +192,12 @@ class Settings(BaseSettings):
     @validator("db_provider", pre=True)
     def _normalize_db_provider(cls, value: Optional[str]) -> str:
         """统一数据库类型大小写，并限制为受支持的驱动。"""
-        candidate = (value or "mysql").strip().lower()
-        if candidate not in {"mysql", "sqlite"}:
-            raise ValueError("DB_PROVIDER 仅支持 mysql 或 sqlite")
+        candidate = (value or "sqlite").strip().lower()
+        # 兼容 postgres / postgresql 两种写法
+        if candidate == "postgres":
+            candidate = "postgresql"
+        if candidate not in {"mysql", "sqlite", "postgresql"}:
+            raise ValueError("DB_PROVIDER 仅支持 sqlite / postgresql / mysql")
         return candidate
     @validator("embedding_provider", pre=True)
     def _normalize_embedding_provider(cls, value: Optional[str]) -> str:
@@ -231,9 +239,18 @@ class Settings(BaseSettings):
             db_path = (project_root / "storage" / "arboris.db").resolve()
             return f"sqlite+aiosqlite:///{db_path}"
 
-        # MySQL 分支：统一对密码进行 URL 编码，避免特殊字符破坏连接串
         from urllib.parse import quote_plus
 
+        if self.db_provider == "postgresql":
+            # PostgreSQL 分支：统一对密码进行 URL 编码，避免特殊字符破坏连接串
+            encoded_password = quote_plus(self.postgres_password)
+            database = (self.postgres_database or "").strip("/")
+            return (
+                f"postgresql+asyncpg://{self.postgres_user}:{encoded_password}"
+                f"@{self.postgres_host}:{self.postgres_port}/{database}"
+            )
+
+        # MySQL 分支：统一对密码进行 URL 编码，避免特殊字符破坏连接串
         encoded_password = quote_plus(self.mysql_password)
         database = (self.mysql_database or "").strip("/")
         return (
