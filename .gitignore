@@ -3,6 +3,7 @@
 /frontend/.vscode
 /frontend/node_modules
 /backend/app/__pycache__/*.pyc
+/backend/.venv
 *.pyc
 /backend/dist
 /backend/storage/*.db
